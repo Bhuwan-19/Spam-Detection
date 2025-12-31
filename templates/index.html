@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-shield-alt"></i> Spam Detection System</h1>
+            <p class="subtitle">Detect spam in SMS and Email messages using AI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="detection-section">
+                <div class="card">
+                    <h2><i class="fas fa-search"></i> Detect Spam</h2>
+                    
+                    <div class="tabs">
+                        <button class="tab-btn active" data-type="sms">
+                            <i class="fas fa-comment-sms"></i> SMS
+                        </button>
+                        <button class="tab-btn" data-type="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </button>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="messageInput">
+                            <i class="fas fa-edit"></i> Enter your message:
+                        </label>
+                        <textarea id="messageInput" placeholder="Enter your SMS or Email content here..."></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="detectBtn" class="btn-primary">
+                            <i class="fas fa-play"></i> Detect Spam
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                    
+                    <div class="result-section" id="resultSection" style="display: none;">
+                        <h3><i class="fas fa-chart-bar"></i> Detection Result</h3>
+                        <div class="result-card">
+                            <div class="prediction" id="predictionResult">
+                                <!-- Result will be displayed here -->
+                            </div>
+                            <div class="confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span id="confidenceText">0%</span>
+                            </div>
+                            
+                            <div class="feedback-section">
+                                <p>Was this prediction correct?</p>
+                                <div class="feedback-buttons">
+                                    <button class="feedback-btn correct" data-feedback="correct">
+                                        <i class="fas fa-check"></i> Yes
+                                    </button>
+                                    <button class="feedback-btn incorrect" data-feedback="incorrect">
+                                        <i class="fas fa-times"></i> No
+                                    </button>
+                                </div>
+                                <div class="correction-section" id="correctionSection" style="display: none;">
+                                    <p>What should it be?</p>
+                                    <select id="correctedLabel">
+                                        <option value="spam">Spam</option>
+                                        <option value="ham">Ham (Not Spam)</option>
+                                    </select>
+                                    <button id="submitCorrection" class="btn-small">
+                                        <i class="fas fa-paper-plane"></i> Submit Correction
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalDetections">0</h3>
+                            <p>Total Detections</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon spam">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="spamCount">0</h3>
+                            <p>Spam Detected</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon ham">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="hamCount">0</h3>
+                            <p>Ham Detected</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon confidence">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgConfidence">0%</h3>
+                            <p>Avg Confidence</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-section">
+                    <h3><i class="fas fa-history"></i> Recent Detections</h3>
+                    <div class="history-list" id="historyList">
+                        <!-- History items will be loaded here -->
+                    </div>
+                    <button id="loadMoreBtn" class="btn-secondary" style="display: none;">
+                        <i class="fas fa-plus"></i> Load More
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>Spam Detection System &copy; 2024 | Powered by IBM Granite & Machine Learning</p>
+            <div class="footer-info">
+                <span><i class="fas fa-database"></i> Local Model: <span id="modelStatus">Active</span></span>
+                <span><i class="fas fa-server"></i> API Status: <span id="apiStatus">Connected</span></span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal for feedback confirmation -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-check-circle"></i> Thank You!</h3>
+            <p>Your feedback has been submitted successfully.</p>
+            <button class="btn-primary" id="closeModal">OK</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
